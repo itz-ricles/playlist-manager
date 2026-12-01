@@ -1,12 +1,7 @@
 :root{--card:#ffffff;--card-solid:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#0284c7;--pink:#38bdf8;--blue:#0369a1;--line:rgba(2,132,199,.2);}
 *{box-sizing:border-box}
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: url(images/background.png) center/cover no-repeat;
-}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#141c2b;color:var(--ink);line-height:1.5}
+/* the picture is the background */
 header{padding:36px 20px 8px;max-width:960px;margin:0 auto;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 h1{margin:0 0 6px;font-size:1.8rem;background:linear-gradient(90deg,var(--blue),var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:0;color:var(--muted)}
