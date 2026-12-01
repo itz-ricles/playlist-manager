@@ -8,23 +8,24 @@
 </head>
 <body>
   <header>
-    <h1>Music Playlist Manager</h1>
+    <h1>&#9835; Music Playlist Manager</h1>
+
   </header>
 
   <main>
     <section class="card now">
       <div class="np-top">
-        <div class="np-label">&#9835; Now playing</div>
-        <button id="repeatBtn" class="toggle" aria-pressed="false" title="Repeat the current song">&#128257; Repeat: Off</button>
+        <div class="np-label">Now playing</div>
+        <button id="repeatBtn" class="secondary small" aria-pressed="false">&#8635; Repeat: Off</button>
       </div>
       <div id="npTitle" class="np-title">Nothing yet</div>
       <div id="npMeta" class="np-meta">Add a song or load the sample playlist.</div>
-      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
-      <div class="times"><span id="elapsed">0:00</span><span id="length-now">0:00</span></div>
+      <div class="progress"><div id="barFill"></div></div>
+      <div id="npTime" class="np-time">0:00 / 0:00</div>
       <div class="np-controls">
-        <button id="prevBtn" class="secondary" aria-label="Previous">&#9198; Previous</button>
-        <button id="playBtn" class="play">&#9654; Play</button>
-        <button id="nextBtn" class="secondary" aria-label="Next">Next &#9197;</button>
+        <button id="prevBtn" class="secondary">&#9664; Previous</button>
+        <button id="playBtn">&#9654; Play</button>
+        <button id="nextBtn" class="secondary">Next &#9654;</button>
       </div>
     </section>
 
@@ -32,16 +33,14 @@
       <h2>Add a song</h2>
       <div class="form">
         <div class="fields">
-          
+          <label>Music file <input id="file" type="file" accept="audio/*"></label>
         </div>
-        <label class="file">Music file (optional): the title and length fill in automatically
-          <input id="file" type="file" accept="audio/*">
-        </label>
         <div class="row">
           <button id="addBtn">Add to end</button>
           <button id="nextUpBtn" class="secondary">Play next</button>
         </div>
       </div>
+      <p class="hint">Pick a music file. Its file name becomes the song title and its length is added automatically.</p>
       <p id="message" role="status"></p>
     </section>
 
@@ -61,7 +60,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-    </section> 
+    </section>
   </main>
 
   <script src="app.js"></script>
