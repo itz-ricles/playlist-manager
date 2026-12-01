@@ -1,7 +1,7 @@
-:root{--card:rgba(22,18,42,.78);--card-solid:#1b1633;--ink:#f1ecff;--muted:#b9addb;--accent:#c27dff;--pink:#ff6fd8;--blue:#6fb6ff;--line:rgba(194,125,255,.25);--hl:rgba(255,111,216,.22);--play:rgba(194,125,255,.18);--ok:#7ef0b4;--err:#ff8a9a}
+:root{--card:#ffffff;--card-solid:#ffffff;--ink:#0f172a;--muted:#475569;--accent:#0284c7;--pink:#38bdf8;--blue:#0369a1;--line:rgba(2,132,199,.2);}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);line-height:1.5;
-  background:#151a2b linear-gradient(180deg,rgba(14,12,30,.45),rgba(14,12,30,.88)),url("images/background.png") center top/cover fixed}
+  background: #e0f2fe;
 header{padding:36px 20px 8px;max-width:960px;margin:0 auto;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 h1{margin:0 0 6px;font-size:1.8rem;background:linear-gradient(90deg,var(--blue),var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 header p{margin:0;color:var(--muted)}
