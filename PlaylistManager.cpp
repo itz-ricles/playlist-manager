@@ -7,6 +7,7 @@
 //
 // Build:  clang --target=wasm32 -O2 -nostdlib -ffreestanding -fno-builtin \
 //               -Wl,--no-entry -o playlist_manager.wasm PlaylistManager.cpp
+// (or: zig c++ --target=wasm32-freestanding with the same flags)
 
 #define EXPORT(name) __attribute__((export_name(name)))
 
@@ -17,8 +18,10 @@ constexpr int TEXT_LEN  = 40;
 static char titles[MAX_SONGS][TEXT_LEN];    // titles[i], artists[i], durations[i]
 static char artists[MAX_SONGS][TEXT_LEN];   // all describe the same song
 static int  durations[MAX_SONGS];           // length in seconds
+static int  audioIds[MAX_SONGS];            // which music file plays (0 = none)
 static int  songCount = 0;                  // slots currently in use
 static int  current   = 0;                  // index of the song now playing
+static bool repeatOn  = false;              // repeat the current song
 
 // Small arrays the page uses to hand text to C++
 static char titleBuffer[TEXT_LEN];
@@ -50,14 +53,15 @@ static void copyRow(int from, int to) {
     copyText(titles[to], titles[from]);
     copyText(artists[to], artists[from]);
     durations[to] = durations[from];
+    audioIds[to]  = audioIds[from];
 }
 
 static void swapRows(int a, int b) {
     char t1[TEXT_LEN], t2[TEXT_LEN];
-    int d = durations[a];
+    int d = durations[a], f = audioIds[a];
     copyText(t1, titles[a]);  copyText(t2, artists[a]);
     copyRow(b, a);
-    copyText(titles[b], t1);  copyText(artists[b], t2);  durations[b] = d;
+    copyText(titles[b], t1);  copyText(artists[b], t2);  durations[b] = d;  audioIds[b] = f;
 }
 
 static unsigned int nextRandom() {          // xorshift: tiny pseudo-random numbers
@@ -68,7 +72,7 @@ static unsigned int nextRandom() {          // xorshift: tiny pseudo-random numb
 // INSERT at position pos: shift later songs right to make room, O(n).
 // pos == songCount means "add to the end", which shifts nothing: O(1).
 // Returns 0 = added, 1 = playlist full, 2 = empty title, 3 = bad length
-static int insertAt(int pos, int seconds) {
+static int insertAt(int pos, int seconds, int audio) {
     if (songCount == MAX_SONGS) return 1;
     if (titleBuffer[0] == '\0') return 2;
     if (seconds < 1 || seconds > 7200) return 3;
@@ -76,6 +80,7 @@ static int insertAt(int pos, int seconds) {
     copyText(titles[pos], titleBuffer);
     copyText(artists[pos], artistBuffer[0] ? artistBuffer : "Unknown");
     durations[pos] = seconds;
+    audioIds[pos]  = audio;
     if (songCount > 0 && pos <= current) current++;   // keep the same song playing
     songCount++;
     return 0;
@@ -84,8 +89,8 @@ static int insertAt(int pos, int seconds) {
 extern "C" {
 
 // ---- Operations the page can call ------------------------------------------
-EXPORT("add_song")   int add_song(int seconds)  { return insertAt(songCount, seconds); }
-EXPORT("play_next")  int play_next(int seconds) { return insertAt(songCount == 0 ? 0 : current + 1, seconds); }
+EXPORT("add_song")  int add_song(int seconds, int audio)  { return insertAt(songCount, seconds, audio); }
+EXPORT("play_next") int play_next(int seconds, int audio) { return insertAt(songCount == 0 ? 0 : current + 1, seconds, audio); }
 
 // DELETE: shift every later song one step left, O(n)
 EXPORT("remove_song") int remove_song(int i) {
@@ -115,6 +120,11 @@ EXPORT("move_down") int move_down(int i) {
 EXPORT("next_song") void next_song() { if (songCount > 0) current = (current + 1) % songCount; }
 EXPORT("prev_song") void prev_song() { if (songCount > 0) current = (current - 1 + songCount) % songCount; }
 EXPORT("set_current") void set_current(int i) { if (i >= 0 && i < songCount) current = i; }
+
+// REPEAT: when a song finishes, stay on the same index or move to the next
+EXPORT("toggle_repeat") int toggle_repeat() { repeatOn = !repeatOn; return repeatOn; }
+EXPORT("is_repeat")     int is_repeat()     { return repeatOn; }
+EXPORT("song_finished") void song_finished() { if (!repeatOn) next_song(); }
 
 // LINEAR SEARCH by title or artist: O(n). Returns the index or -1.
 EXPORT("find_song") int find_song() {
@@ -152,6 +162,7 @@ EXPORT("text_len")     int text_len()     { return TEXT_LEN; }
 EXPORT("get_title")    const char* get_title(int i)  { return titles[i]; }
 EXPORT("get_artist")   const char* get_artist(int i) { return artists[i]; }
 EXPORT("get_duration") int get_duration(int i)       { return durations[i]; }
+EXPORT("get_audio")    int get_audio(int i)          { return audioIds[i]; }
 EXPORT("title_buffer")  char* title_buffer()  { return titleBuffer; }
 EXPORT("artist_buffer") char* artist_buffer() { return artistBuffer; }
 
