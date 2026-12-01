@@ -9,7 +9,6 @@
 <body>
   <header>
     <h1>Music Playlist Manager</h1>
-    <p>An application of <strong>arrays</strong>. The array logic is written in C++ (<code>PlaylistManager.cpp</code>) and runs in your browser as WebAssembly.</p>
   </header>
 
   <main>
@@ -64,8 +63,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="note">Each row is one array position: <code>titles[i]</code>, <code>artists[i]</code>, <code>durations[i]</code>, <code>audioIds[i]</code>. The No. column counts from 1, so song No. 1 is stored at <code>i = 0</code>. Add to end is O(1). Play next, remove and find are O(n). Next/Previous use <code>%</code> to wrap around the array. Shuffle is O(n). Repeat keeps the same index when a song ends; otherwise it moves to the next one.</p>
-    </section>
+    </section> 
   </main>
 
   <script src="app.js"></script>
