@@ -14,12 +14,18 @@
 
   <main>
     <section class="card now">
-      <div class="np-label">Now playing</div>
+      <div class="np-top">
+        <div class="np-label">&#9835; Now playing</div>
+        <button id="repeatBtn" class="toggle" aria-pressed="false" title="Repeat the current song">&#128257; Repeat: Off</button>
+      </div>
       <div id="npTitle" class="np-title">Nothing yet</div>
       <div id="npMeta" class="np-meta">Add a song or load the sample playlist.</div>
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      <div class="times"><span id="elapsed">0:00</span><span id="length-now">0:00</span></div>
       <div class="np-controls">
-        <button id="prevBtn" class="secondary">&#9664; Previous</button>
-        <button id="nextBtn">Next &#9654;</button>
+        <button id="prevBtn" class="secondary" aria-label="Previous">&#9198; Previous</button>
+        <button id="playBtn" class="play">&#9654; Play</button>
+        <button id="nextBtn" class="secondary" aria-label="Next">Next &#9197;</button>
       </div>
     </section>
 
@@ -31,6 +37,9 @@
           <label>Artist <input id="artist" maxlength="30" placeholder="e.g. Wizkid"></label>
           <label>Length (m:ss) <input id="length" maxlength="6" placeholder="3:45" inputmode="numeric"></label>
         </div>
+        <label class="file">Music file (optional): the title and length fill in automatically
+          <input id="file" type="file" accept="audio/*">
+        </label>
         <div class="row">
           <button id="addBtn">Add to end</button>
           <button id="nextUpBtn" class="secondary">Play next</button>
@@ -51,11 +60,11 @@
       </div>
       <div class="scroll">
         <table>
-          <thead><tr><th>Index</th><th>Title</th><th>Artist</th><th>Length</th><th></th></tr></thead>
+          <thead><tr><th>No.</th><th>Title</th><th>Artist</th><th>Length</th><th></th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="note">Each row is one array position: <code>titles[i]</code>, <code>artists[i]</code>, <code>durations[i]</code>. Add to end is O(1). Play next, remove and find are O(n). Next/Previous use <code>%</code> to wrap around the array. Shuffle is O(n).</p>
+      <p class="note">Each row is one array position: <code>titles[i]</code>, <code>artists[i]</code>, <code>durations[i]</code>, <code>audioIds[i]</code>. The No. column counts from 1, so song No. 1 is stored at <code>i = 0</code>. Add to end is O(1). Play next, remove and find are O(n). Next/Previous use <code>%</code> to wrap around the array. Shuffle is O(n). Repeat keeps the same index when a song ends; otherwise it moves to the next one.</p>
     </section>
   </main>
 
